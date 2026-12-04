@@ -14,7 +14,7 @@ export default function Skills() {
       id="stack"
       className="scroll-mt-20 border-t border-zinc-200/80 py-14 dark:border-zinc-800/80"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+      <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
         Tech Stack
       </p>
       <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -30,7 +30,7 @@ export default function Skills() {
               className="rounded-xl border border-zinc-200/80 bg-white/80 p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/35 dark:hover:border-zinc-700"
             >
               <div className="flex items-center gap-2">
-                <Icon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                <Icon className="h-3.5 w-3.5 text-orange-600 dark:text-orange-400" />
                 <h3 className="font-mono text-xs font-medium text-zinc-600 dark:text-zinc-300">
                   {group.group}
                 </h3>

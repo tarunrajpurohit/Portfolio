@@ -21,7 +21,7 @@ export default function Contact() {
       className="scroll-mt-20 border-t border-zinc-200/80 py-14 dark:border-zinc-800/80"
     >
       <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/50">
-        <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+        <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
           Get in Touch
         </p>
         <h2 className="mt-2 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -34,7 +34,7 @@ export default function Contact() {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-emerald-500"
+            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-orange-500"
           >
             <Mail className="h-4 w-4" />
             Send an Email
@@ -47,7 +47,7 @@ export default function Contact() {
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-emerald-500" />
+                <Check className="h-4 w-4 text-orange-500" />
                 Copied!
               </>
             ) : (
@@ -68,7 +68,7 @@ export default function Contact() {
           <span aria-hidden="true">·</span>
           <a
             href={`mailto:${PROFILE.email}`}
-            className="font-mono text-zinc-700 transition-colors hover:text-emerald-600 dark:text-zinc-300 dark:hover:text-emerald-400"
+            className="font-mono text-zinc-700 transition-colors hover:text-orange-600 dark:text-zinc-300 dark:hover:text-orange-400"
           >
             {PROFILE.email}
           </a>

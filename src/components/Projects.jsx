@@ -39,7 +39,7 @@ export default function Projects({ onSelectProject }) {
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+          <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
             Selected Work
           </p>
           <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -83,7 +83,7 @@ export default function Projects({ onSelectProject }) {
               key={project.id}
               className={`transition-colors ${
                 isOpen
-                  ? 'border-l-2 border-l-emerald-500 bg-zinc-50/50 dark:bg-zinc-900/60'
+                  ? 'border-l-2 border-l-orange-500 bg-zinc-50/50 dark:bg-zinc-900/60'
                   : ''
               }`}
             >
@@ -98,7 +98,7 @@ export default function Projects({ onSelectProject }) {
                   <span
                     className={`font-mono text-xs ${
                       isOpen
-                        ? 'text-emerald-600 dark:text-emerald-400'
+                        ? 'text-orange-600 dark:text-orange-400'
                         : 'text-zinc-400 dark:text-zinc-500'
                     }`}
                   >
@@ -121,7 +121,7 @@ export default function Projects({ onSelectProject }) {
                   </span>
                   <ChevronDown
                     className={`h-4 w-4 text-zinc-400 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 text-emerald-500' : ''
+                      isOpen ? 'rotate-180 text-orange-500' : ''
                     }`}
                   />
                 </div>
@@ -144,7 +144,7 @@ export default function Projects({ onSelectProject }) {
                         <div className="md:col-span-5">
                           <div
                             onClick={() => project.caseStudy && onSelectProject?.(project.id)}
-                            className={`group relative overflow-hidden rounded-lg border border-zinc-200/80 bg-zinc-100 shadow-xs transition-colors hover:border-emerald-500/40 dark:border-zinc-800 dark:bg-zinc-950 ${
+                            className={`group relative overflow-hidden rounded-lg border border-zinc-200/80 bg-zinc-100 shadow-xs transition-colors hover:border-orange-500/40 dark:border-zinc-800 dark:bg-zinc-950 ${
                               project.caseStudy ? 'cursor-pointer' : ''
                             }`}
                           >

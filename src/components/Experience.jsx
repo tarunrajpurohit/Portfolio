@@ -26,7 +26,7 @@ export default function Experience() {
       id="experience"
       className="scroll-mt-20 border-t border-zinc-200/80 py-14 dark:border-zinc-800/80"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+      <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
         Experience
       </p>
       <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -41,7 +41,7 @@ export default function Experience() {
           >
             <span
               aria-hidden="true"
-              className="absolute top-2 -left-[3.5px] h-2 w-2 rounded-full bg-emerald-500 ring-4 ring-[#FAF9F6] dark:ring-[#0B0D10]"
+              className="absolute top-2 -left-[3.5px] h-2 w-2 rounded-full bg-orange-500 ring-4 ring-[#FAF9F6] dark:ring-[#0B0D10]"
             />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
@@ -79,8 +79,8 @@ export default function Experience() {
       {/* Education */}
       <div className="mt-12 border-t border-zinc-200/70 pt-8 dark:border-zinc-800/70">
         <div className="flex items-center gap-2">
-          <GraduationCap className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-          <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+          <GraduationCap className="h-4 w-4 text-orange-600 dark:text-orange-400" />
+          <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
             Education
           </p>
         </div>

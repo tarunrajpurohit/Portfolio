@@ -45,14 +45,14 @@ export default function Hero({ isDark, onToggleTheme }) {
           <img
             src="./favicon.png"
             alt={`${PROFILE.name} logo`}
-            className="h-11 w-11 shrink-0 rounded-xl border border-zinc-200/90 object-cover shadow-xs transition-colors sm:h-12 sm:w-12 dark:border-emerald-500/30"
+            className="h-11 w-11 shrink-0 rounded-xl border border-zinc-200/90 object-cover shadow-xs transition-colors sm:h-12 sm:w-12 dark:border-orange-500/30"
           />
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
               {PROFILE.name}
             </h1>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="font-medium text-orange-600 dark:text-orange-400">
                 {PROFILE.role}
               </span>
               <span aria-hidden="true">·</span>
@@ -73,7 +73,7 @@ export default function Hero({ isDark, onToggleTheme }) {
             className="inline-flex cursor-pointer items-center justify-center p-1.5 text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
           >
             {shared ? (
-              <Check className="h-4.5 w-4.5 text-emerald-500" />
+              <Check className="h-4.5 w-4.5 text-orange-500" />
             ) : (
               <Share2 className="h-4.5 w-4.5" />
             )}
@@ -93,7 +93,7 @@ export default function Hero({ isDark, onToggleTheme }) {
       {/* Overview Bio */}
       <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
         {PROFILE.headlinePrefix}{' '}
-        <span className="font-medium text-zinc-950 underline decoration-emerald-500/70 decoration-2 underline-offset-4 dark:text-white">
+        <span className="font-medium text-zinc-950 underline decoration-orange-500/70 decoration-2 underline-offset-4 dark:text-white">
           {PROFILE.headlineHighlight}
         </span>{' '}
         {PROFILE.headlineSuffix} {PROFILE.bio}
@@ -104,7 +104,7 @@ export default function Hero({ isDark, onToggleTheme }) {
         <a
           href={PROFILE.cvUrl}
           download
-          className="group inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3 py-1.5 text-[11px] font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-md hover:shadow-emerald-500/20 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-emerald-400 dark:hover:text-zinc-950"
+          className="group inline-flex items-center gap-1.5 rounded-md bg-zinc-900 px-3 py-1.5 text-[11px] font-medium text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-md hover:shadow-orange-500/20 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-orange-400 dark:hover:text-zinc-950"
         >
           <Download className="h-3 w-3 transition-transform duration-200 group-hover:translate-y-0.5" />
           Download CV
@@ -137,7 +137,7 @@ export default function Hero({ isDark, onToggleTheme }) {
           aria-label="Email"
           className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
         >
-          <Mail className="h-3.5 w-3.5 text-emerald-600 sm:h-3 sm:w-3 dark:text-emerald-400" />
+          <Mail className="h-3.5 w-3.5 text-orange-600 sm:h-3 sm:w-3 dark:text-orange-400" />
           <span className="hidden sm:inline">Email</span>
         </a>
       </div>
@@ -154,7 +154,7 @@ export default function Hero({ isDark, onToggleTheme }) {
           <a
             key={link.href}
             href={link.href}
-            className="font-medium text-zinc-600 transition-colors hover:text-emerald-600 dark:text-zinc-400 dark:hover:text-emerald-400"
+            className="font-medium text-zinc-600 transition-colors hover:text-orange-600 dark:text-zinc-400 dark:hover:text-orange-400"
           >
             {link.label}
           </a>

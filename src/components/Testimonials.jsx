@@ -7,7 +7,7 @@ export default function Testimonials() {
       id="testimonials"
       className="scroll-mt-20 border-t border-zinc-200/80 py-14 dark:border-zinc-800/80"
     >
-      <p className="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+      <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
         Testimonials
       </p>
       <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -21,7 +21,7 @@ export default function Testimonials() {
             className="flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-white/80 p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/35 dark:hover:border-zinc-700"
           >
             <div>
-              <Quote className="h-4 w-4 text-emerald-500/70" />
+              <Quote className="h-4 w-4 text-orange-500/70" />
               <blockquote className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
                 &ldquo;{item.quote}&rdquo;
               </blockquote>

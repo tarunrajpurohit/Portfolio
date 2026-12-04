@@ -61,7 +61,7 @@ export default function App() {
       <div className="bg-grid-pattern relative min-h-screen overflow-x-clip">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-emerald-500/8 blur-3xl dark:bg-emerald-500/10"
+          className="pointer-events-none absolute top-0 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-orange-500/8 blur-3xl dark:bg-orange-500/10"
         />
         <main className="mx-auto max-w-3xl px-6">
           {activeProject ? (
