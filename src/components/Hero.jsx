@@ -107,28 +107,31 @@ export default function Hero({ isDark, onToggleTheme }) {
           href={PROFILE.socials.github}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+          aria-label="GitHub"
+          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
         >
-          <Github className="h-3 w-3" />
-          GitHub
+          <Github className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
+          <span className="hidden sm:inline">GitHub</span>
         </a>
 
         <a
           href={PROFILE.socials.linkedin}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+          aria-label="LinkedIn"
+          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
         >
-          <Linkedin className="h-3 w-3" />
-          LinkedIn
+          <Linkedin className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
+          <span className="hidden sm:inline">LinkedIn</span>
         </a>
 
         <a
           href={`mailto:${PROFILE.email}`}
-          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+          aria-label="Email"
+          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
         >
-          <Mail className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
-          Email
+          <Mail className="h-3.5 w-3.5 text-emerald-600 sm:h-3 sm:w-3 dark:text-emerald-400" />
+          <span className="hidden sm:inline">Email</span>
         </a>
       </div>
 
