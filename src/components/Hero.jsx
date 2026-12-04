@@ -42,53 +42,11 @@ export default function Hero({ isDark, onToggleTheme }) {
       {/* Top Identity & Actions */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div
-            aria-label={`${PROFILE.name} logo`}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white shadow-xs transition-colors sm:h-12 sm:w-12 dark:border-emerald-500/25 dark:bg-zinc-900"
-          >
-            <svg
-              viewBox="0 0 64 64"
-              fill="none"
-              className="h-8 w-8 sm:h-9 sm:w-9"
-              aria-hidden="true"
-            >
-              {/* Angle brackets in portfolio emerald accent */}
-              <path
-                d="M17 19L7 32l10 13"
-                className="stroke-emerald-600 dark:stroke-emerald-400"
-                strokeWidth="4.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M47 19l10 13-10 13"
-                className="stroke-emerald-600 dark:stroke-emerald-400"
-                strokeWidth="4.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              {/* Devanagari 'त' */}
-              <path
-                d="M21 21h22"
-                className="stroke-zinc-900 dark:stroke-zinc-50"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M36 21v23"
-                className="stroke-zinc-900 dark:stroke-zinc-50"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M36 29.5h-8.5c-4.2 0-6.5 2.5-6.5 6.2 0 3.4 2.2 6.5 5.8 8.3"
-                className="stroke-zinc-900 dark:stroke-zinc-50"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
+          <img
+            src="./favicon.png"
+            alt={`${PROFILE.name} logo`}
+            className="h-11 w-11 shrink-0 rounded-xl border border-zinc-200/90 object-cover shadow-xs transition-colors sm:h-12 sm:w-12 dark:border-emerald-500/30"
+          />
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
               {PROFILE.name}
