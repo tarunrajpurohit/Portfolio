@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 
 const CATEGORIES = ['Featured', 'Full-Stack', 'Shopify', 'WordPress', 'Others'];
+const AUTO_ADVANCE_MS = 6000;
 
 function matchesCategory(project, category) {
   if (category === 'Featured') {
@@ -17,6 +18,9 @@ function matchesCategory(project, category) {
 export default function Projects({ onSelectProject }) {
   const [activeCategory, setActiveCategory] = useState('Featured');
   const [expandedId, setExpandedId] = useState(PROJECTS[0]?.id ?? null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const elapsedRef = useRef(0);
 
   const filteredProjects = PROJECTS.filter((project) =>
     matchesCategory(project, activeCategory)
@@ -25,12 +29,48 @@ export default function Projects({ onSelectProject }) {
   const handleCategoryChange = (category) => {
     setActiveCategory(category);
     const nextList = PROJECTS.filter((project) => matchesCategory(project, category));
+    elapsedRef.current = 0;
+    setProgress(0);
     setExpandedId(nextList[0]?.id ?? null);
   };
 
   const toggleExpand = (id) => {
+    elapsedRef.current = 0;
+    setProgress(0);
     setExpandedId((prev) => (prev === id ? null : id));
   };
+
+  useEffect(() => {
+    if (isPaused || !expandedId || filteredProjects.length <= 1) {
+      return undefined;
+    }
+
+    let frameId;
+    let lastTime = performance.now();
+
+    const tick = (now) => {
+      const delta = now - lastTime;
+      lastTime = now;
+      elapsedRef.current += delta;
+
+      if (elapsedRef.current >= AUTO_ADVANCE_MS) {
+        elapsedRef.current = 0;
+        setProgress(0);
+        setExpandedId((currentId) => {
+          const currentIdx = filteredProjects.findIndex((p) => p.id === currentId);
+          const nextIdx = currentIdx === -1 ? 0 : (currentIdx + 1) % filteredProjects.length;
+          return filteredProjects[nextIdx]?.id ?? currentId;
+        });
+        return;
+      }
+
+      setProgress((elapsedRef.current / AUTO_ADVANCE_MS) * 100);
+      frameId = requestAnimationFrame(tick);
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [isPaused, expandedId, filteredProjects]);
 
   return (
     <section
@@ -68,144 +108,161 @@ export default function Projects({ onSelectProject }) {
         </div>
       </div>
 
-      <div className="mt-8 divide-y divide-zinc-200/80 rounded-xl border border-zinc-200/90 bg-white dark:divide-zinc-800/80 dark:border-zinc-800/90 dark:bg-zinc-900/40">
+      <div
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        className="mt-8 divide-y divide-zinc-200/80 overflow-hidden rounded-xl border border-zinc-200/90 bg-white dark:divide-zinc-800/80 dark:border-zinc-800/90 dark:bg-zinc-900/40"
+      >
         {filteredProjects.length === 0 ? (
           <div className="px-5 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
             No {activeCategory} projects added yet.
           </div>
         ) : (
           filteredProjects.map((project, index) => {
-          const isOpen = expandedId === project.id;
-          const indexLabel = String(index + 1).padStart(2, '0');
+            const isOpen = expandedId === project.id;
+            const indexLabel = String(index + 1).padStart(2, '0');
 
-          return (
-            <article
-              key={project.id}
-              className={`transition-colors ${
-                isOpen
-                  ? 'border-l-2 border-l-orange-500 bg-zinc-50/50 dark:bg-zinc-900/60'
-                  : ''
-              }`}
-            >
-              {/* Clean Accordion Header */}
-              <button
-                type="button"
-                onClick={() => toggleExpand(project.id)}
-                aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/30"
-              >
-                <div className="flex min-w-0 items-baseline gap-3.5">
-                  <span
-                    className={`font-mono text-xs ${
-                      isOpen
-                        ? 'text-orange-600 dark:text-orange-400'
-                        : 'text-zinc-400 dark:text-zinc-500'
-                    }`}
-                  >
-                    {indexLabel}
-                  </span>
-
-                  <div className="min-w-0">
-                    <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                      {project.title}
-                    </h3>
-                    <p className="mt-0.5 truncate text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
-                      {project.tagline}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex shrink-0 items-center gap-3">
-                  <span className="hidden font-mono text-xs text-zinc-400 sm:inline dark:text-zinc-500">
-                    {project.year}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 text-zinc-400 transition-transform duration-300 ${
-                      isOpen ? 'rotate-180 text-orange-500' : ''
-                    }`}
-                  />
-                </div>
-              </button>
-
-              {/* Airy Accordion Body */}
-              <div
-                className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                  isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+            return (
+              <article
+                key={project.id}
+                className={`relative transition-colors ${
+                  isOpen ? 'bg-zinc-50/50 dark:bg-zinc-900/60' : ''
                 }`}
               >
-                <div className="overflow-hidden">
-                  <div className="px-5 pt-1 pb-5 sm:pl-12">
+                {/* Top-to-bottom active progress indicator */}
+                {isOpen && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 bottom-0 left-0 w-[2.5px] bg-orange-500/15"
+                  >
                     <div
-                      className={`grid gap-5 ${
-                        project.image ? 'md:grid-cols-12 md:items-start' : ''
+                      className="w-full bg-orange-500"
+                      style={{
+                        height: `${filteredProjects.length > 1 ? progress : 100}%`,
+                      }}
+                    />
+                  </div>
+                )}
+
+                {/* Clean Accordion Header */}
+                <button
+                  type="button"
+                  onClick={() => toggleExpand(project.id)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/30"
+                >
+                  <div className="flex min-w-0 items-baseline gap-3.5">
+                    <span
+                      className={`font-mono text-xs ${
+                        isOpen
+                          ? 'text-orange-600 dark:text-orange-400'
+                          : 'text-zinc-400 dark:text-zinc-500'
                       }`}
                     >
-                      {project.image && (
-                        <div className="md:col-span-5">
-                          <div
-                            onClick={() => project.caseStudy && onSelectProject?.(project.id)}
-                            className={`group relative overflow-hidden rounded-lg border border-zinc-200/80 bg-zinc-100 shadow-xs transition-colors hover:border-orange-500/40 dark:border-zinc-800 dark:bg-zinc-950 ${
-                              project.caseStudy ? 'cursor-pointer' : ''
-                            }`}
-                          >
-                            <img
-                              src={project.image}
-                              alt={`${project.title} preview`}
-                              loading="lazy"
-                              className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-                            />
+                      {indexLabel}
+                    </span>
+
+                    <div className="min-w-0">
+                      <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                        {project.title}
+                      </h3>
+                      <p className="mt-0.5 truncate text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+                        {project.tagline}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span className="hidden font-mono text-xs text-zinc-400 sm:inline dark:text-zinc-500">
+                      {project.year}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 text-zinc-400 transition-transform duration-300 ${
+                        isOpen ? 'rotate-180 text-orange-500' : ''
+                      }`}
+                    />
+                  </div>
+                </button>
+
+                {/* Airy Accordion Body */}
+                <div
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 pt-1 pb-5 sm:pl-12">
+                      <div
+                        className={`grid gap-5 ${
+                          project.image ? 'md:grid-cols-12 md:items-start' : ''
+                        }`}
+                      >
+                        {project.image && (
+                          <div className="md:col-span-5">
+                            <div
+                              onClick={() => project.caseStudy && onSelectProject?.(project.id)}
+                              className={`group relative overflow-hidden rounded-lg border border-zinc-200/80 bg-zinc-100 shadow-xs transition-colors hover:border-orange-500/40 dark:border-zinc-800 dark:bg-zinc-950 ${
+                                project.caseStudy ? 'cursor-pointer' : ''
+                              }`}
+                            >
+                              <img
+                                src={project.image}
+                                alt={`${project.title} preview`}
+                                loading="lazy"
+                                className="aspect-video w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                              />
+                            </div>
                           </div>
-                        </div>
-                      )}
+                        )}
 
-                      <div className={project.image ? 'md:col-span-7' : ''}>
-                        <p className="line-clamp-3 text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
-                          {project.description}
-                        </p>
+                        <div className={project.image ? 'md:col-span-7' : ''}>
+                          <p className="line-clamp-3 text-xs leading-relaxed text-zinc-600 sm:text-sm dark:text-zinc-400">
+                            {project.description}
+                          </p>
 
-                        <div className="mt-3 flex flex-wrap gap-1.5">
-                          {project.stack.slice(0, 4).map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-300"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {project.stack.slice(0, 4).map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-300"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-2">
-                          {project.caseStudy && (
-                            <button
-                              type="button"
-                              onClick={() => onSelectProject?.(project.id)}
-                              className="inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
-                            >
-                              Case Study
-                              <ArrowRight className="h-3 w-3" />
-                            </button>
-                          )}
+                          <div className="mt-4 flex flex-wrap items-center gap-2">
+                            {project.caseStudy && (
+                              <button
+                                type="button"
+                                onClick={() => onSelectProject?.(project.id)}
+                                className="inline-flex items-center gap-1 rounded-md bg-zinc-900 px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
+                              >
+                                Case Study
+                                <ArrowRight className="h-3 w-3" />
+                              </button>
+                            )}
 
-                          {project.liveUrl && project.liveUrl !== 'https://github.com/' && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
-                            >
-                              Live
-                              <ArrowUpRight className="h-3 w-3" />
-                            </a>
-                          )}
+                            {project.liveUrl && project.liveUrl !== 'https://github.com/' && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
+                              >
+                                Live
+                                <ArrowUpRight className="h-3 w-3" />
+                              </a>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </article>
-          );
-        })
+              </article>
+            );
+          })
         )}
       </div>
     </section>
