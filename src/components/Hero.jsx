@@ -41,19 +41,26 @@ export default function Hero({ isDark, onToggleTheme }) {
     <section className="animate-fade-up pt-10 pb-5 sm:pt-12 sm:pb-6">
       {/* Top Identity & Actions */}
       <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
-            {PROFILE.name}
-          </h1>
-          <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
-            <span className="font-medium text-emerald-600 dark:text-emerald-400">
-              {PROFILE.role}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3.5 w-3.5" />
-              {PROFILE.location}
-            </span>
+        <div className="flex items-center gap-3.5">
+          <img
+            src="./favicon.png"
+            alt={`${PROFILE.name} logo`}
+            className="h-11 w-11 shrink-0 rounded-xl border border-zinc-200/80 bg-white object-contain p-0.5 shadow-xs sm:h-12 sm:w-12 dark:border-zinc-800"
+          />
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-zinc-50">
+              {PROFILE.name}
+            </h1>
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 sm:text-sm dark:text-zinc-400">
+              <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                {PROFILE.role}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5" />
+                {PROFILE.location}
+              </span>
+            </div>
           </div>
         </div>
 
