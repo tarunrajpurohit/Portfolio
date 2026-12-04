@@ -38,7 +38,7 @@ export default function Hero({ isDark, onToggleTheme }) {
   };
 
   return (
-    <section className="animate-fade-up pt-10 pb-10 sm:pt-14 sm:pb-12">
+    <section className="animate-fade-up pt-10 pb-5 sm:pt-12 sm:pb-6">
       {/* Top Identity & Actions */}
       <div className="flex items-start justify-between gap-4">
         <div>

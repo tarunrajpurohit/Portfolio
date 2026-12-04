@@ -35,7 +35,7 @@ export default function Projects({ onSelectProject }) {
   return (
     <section
       id="work"
-      className="scroll-mt-20 border-t border-zinc-200/80 py-14 dark:border-zinc-800/80"
+      className="scroll-mt-20 border-t border-zinc-200/80 pt-10 pb-14 dark:border-zinc-800/80"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
