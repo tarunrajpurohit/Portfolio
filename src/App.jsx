@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowUp } from 'lucide-react';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
@@ -19,6 +20,7 @@ function getProjectIdFromHash() {
 export default function App() {
   const [isDark, setIsDark] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState(getProjectIdFromHash);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -39,6 +41,12 @@ export default function App() {
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => setShowScrollTop(window.scrollY > 360);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const handleSelectProject = (id) => {
@@ -77,6 +85,18 @@ export default function App() {
             </>
           )}
         </main>
+
+        {showScrollTop && (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Back to top"
+            title="Back to top"
+            className="fixed right-5 bottom-5 z-40 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-white/90 text-zinc-700 shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-orange-500/50 hover:text-orange-600 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </button>
+        )}
       </div>
     </div>
   );

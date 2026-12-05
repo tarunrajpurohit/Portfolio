@@ -1,18 +1,34 @@
+import { useEffect } from 'react';
 import { ArrowLeft, ArrowUpRight, Gauge, Layers, Lock, ShieldCheck, Wrench } from 'lucide-react';
 
 export default function ProjectDetail({ project, onBack }) {
   const { caseStudy } = project;
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        onBack();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onBack]);
+
   return (
-    <article className="animate-fade-up py-10 sm:py-14">
-      <button
-        type="button"
-        onClick={onBack}
-        className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-700 transition-all hover:-translate-x-0.5 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        Back to Portfolio
-      </button>
+    <article className="animate-fade-up py-8 sm:py-12">
+      <div className="sticky top-3 z-30 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-white/90 px-3.5 py-2 text-xs font-medium text-zinc-700 shadow-xs backdrop-blur-sm transition-all hover:-translate-x-0.5 hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Portfolio
+          <span className="hidden rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 sm:inline dark:border-zinc-700 dark:text-zinc-500">
+            ESC
+          </span>
+        </button>
+      </div>
 
       {/* Header */}
       <header className="mt-8">

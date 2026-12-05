@@ -22,6 +22,10 @@ export default function Projects({ onSelectProject }) {
   const [progress, setProgress] = useState(0);
   const elapsedRef = useRef(0);
 
+  const visibleCategories = CATEGORIES.filter((category) =>
+    PROJECTS.some((project) => matchesCategory(project, category))
+  );
+
   const filteredProjects = PROJECTS.filter((project) =>
     matchesCategory(project, activeCategory)
   );
@@ -79,16 +83,23 @@ export default function Projects({ onSelectProject }) {
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
-            Selected Work
-          </p>
+          <div className="flex items-center gap-2">
+            <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
+              Selected Work
+            </p>
+            {isPaused && filteredProjects.length > 1 && (
+              <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                Paused
+              </span>
+            )}
+          </div>
           <h2 className="mt-1 text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             Projects I&apos;ve built
           </h2>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {CATEGORIES.map((category) => {
+          {visibleCategories.map((category) => {
             const isActive = activeCategory === category;
             return (
               <button
