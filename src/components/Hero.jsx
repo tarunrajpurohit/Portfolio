@@ -93,8 +93,12 @@ export default function Hero({ isDark, onToggleTheme }) {
       {/* Overview Bio */}
       <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
         {PROFILE.headlinePrefix}{' '}
-        <span className="font-medium text-zinc-950 underline decoration-orange-500/70 decoration-2 underline-offset-4 dark:text-white">
+        <span className="relative inline-block font-medium text-zinc-950 dark:text-white">
           {PROFILE.headlineHighlight}
+          <span
+            aria-hidden="true"
+            className="animate-underline-draw absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-orange-500/80"
+          />
         </span>{' '}
         {PROFILE.headlineSuffix} {PROFILE.bio}
       </p>
