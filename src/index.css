@@ -66,3 +66,58 @@ html {
   transform-origin: left;
   animation: underlineDraw 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
 }
+
+/* Design System 2: Editorial (Soft elevated card surfaces) */
+[data-design="editorial"] main section[class*="border"],
+[data-design="editorial"] main article[class*="border"],
+[data-design="editorial"] main figure[class*="border"],
+[data-design="editorial"] main div[class*="rounded-xl"][class*="border"],
+[data-design="editorial"] main div[class*="rounded-2xl"][class*="border"] {
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 2px 12px -4px rgba(24, 24, 27, 0.06);
+}
+
+.dark [data-design="editorial"] main section[class*="border"],
+.dark [data-design="editorial"] main article[class*="border"],
+.dark [data-design="editorial"] main figure[class*="border"],
+.dark [data-design="editorial"] main div[class*="rounded-xl"][class*="border"],
+.dark [data-design="editorial"] main div[class*="rounded-2xl"][class*="border"] {
+  background-color: rgba(24, 24, 27, 0.58);
+  box-shadow: 0 4px 18px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Design System 3: Swiss Mono (Sharp corners, bold borders, hard offset shadow) */
+[data-design="brutalist"] main h1,
+[data-design="brutalist"] main h2,
+[data-design="brutalist"] main h3 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.03em;
+}
+
+[data-design="brutalist"] main section[class*="border"],
+[data-design="brutalist"] main article[class*="border"],
+[data-design="brutalist"] main figure[class*="border"],
+[data-design="brutalist"] main div[class*="rounded-xl"][class*="border"],
+[data-design="brutalist"] main div[class*="rounded-2xl"][class*="border"] {
+  border-radius: 0px !important;
+  border-width: 1.5px;
+  border-color: #18181b;
+  box-shadow: 3px 3px 0px #18181b;
+  background-color: rgba(255, 255, 255, 0.72);
+}
+
+.dark [data-design="brutalist"] main section[class*="border"],
+.dark [data-design="brutalist"] main article[class*="border"],
+.dark [data-design="brutalist"] main figure[class*="border"],
+.dark [data-design="brutalist"] main div[class*="rounded-xl"][class*="border"],
+.dark [data-design="brutalist"] main div[class*="rounded-2xl"][class*="border"] {
+  border-color: #3f3f46;
+  box-shadow: 3px 3px 0px #3f3f46;
+  background-color: rgba(17, 19, 24, 0.85);
+}
+
+[data-design="brutalist"] main a[class*="rounded-"],
+[data-design="brutalist"] main button[class*="rounded-"],
+[data-design="brutalist"] main span[class*="rounded-"] {
+  border-radius: 0px !important;
+}

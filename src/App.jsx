@@ -26,6 +26,12 @@ const BG_PATTERNS = [
   { id: 'plain', label: 'Plain', className: '' },
 ];
 
+const DESIGN_SYSTEMS = [
+  { id: 'isolated', label: 'Isolated' },
+  { id: 'editorial', label: 'Editorial' },
+  { id: 'brutalist', label: 'Swiss Mono' },
+];
+
 function getProjectIdFromHash() {
   const hash = window.location.hash;
   if (hash.startsWith('#project/')) {
@@ -50,6 +56,13 @@ export default function App() {
       return 'dots';
     }
   });
+  const [designId, setDesignId] = useState(() => {
+    try {
+      return localStorage.getItem('portfolio-design-system') || 'isolated';
+    } catch {
+      return 'isolated';
+    }
+  });
   const [showThemePanel, setShowThemePanel] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState(getProjectIdFromHash);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -58,6 +71,8 @@ export default function App() {
     LIGHT_THEMES.find((theme) => theme.id === lightThemeId) ?? LIGHT_THEMES[0];
   const activePattern =
     BG_PATTERNS.find((pattern) => pattern.id === patternId) ?? BG_PATTERNS[0];
+  const activeDesign =
+    DESIGN_SYSTEMS.find((design) => design.id === designId) ?? DESIGN_SYSTEMS[0];
 
   const handleSelectLightTheme = (id) => {
     setLightThemeId(id);
@@ -72,6 +87,15 @@ export default function App() {
     setPatternId(id);
     try {
       localStorage.setItem('portfolio-bg-pattern', id);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleSelectDesign = (id) => {
+    setDesignId(id);
+    try {
+      localStorage.setItem('portfolio-design-system', id);
     } catch {
       // Ignore storage errors
     }
@@ -121,6 +145,7 @@ export default function App() {
 
   return (
     <div
+      data-design={activeDesign.id}
       style={!isDark ? { backgroundColor: activeLightTheme.bg } : undefined}
       className="min-h-screen text-zinc-900 transition-colors duration-200 dark:bg-[#0B0D10] dark:text-zinc-100"
     >
@@ -144,89 +169,123 @@ export default function App() {
           )}
         </main>
 
-        {!isDark && (
-          <div className="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 items-center">
-            {showThemePanel && (
-              <div className="mr-2 w-44 rounded-xl border border-zinc-200/90 bg-white/95 p-3 shadow-sm backdrop-blur-sm">
-                <div className="flex items-center justify-between border-b border-zinc-200/80 pb-2">
-                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                    Light Theme
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowThemePanel(false)}
-                    aria-label="Close theme settings"
-                    className="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-700"
-                  >
-                    <X className="h-3.5 w-3.5" />
-                  </button>
-                </div>
+        <div className="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 items-center">
+          {showThemePanel && (
+            <div className="mr-2 w-48 rounded-xl border border-zinc-200/90 bg-white/95 p-3 shadow-sm backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/95">
+              <div className="flex items-center justify-between border-b border-zinc-200/80 pb-2 dark:border-zinc-800">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Appearance
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowThemePanel(false)}
+                  aria-label="Close appearance settings"
+                  className="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-200"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
 
-                <div className="mt-2 space-y-1">
-                  {LIGHT_THEMES.map((theme) => {
-                    const isActive = theme.id === activeLightTheme.id;
+              {/* Design System */}
+              <div className="mt-2.5">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Design System
+                </span>
+                <div className="mt-1.5 space-y-1">
+                  {DESIGN_SYSTEMS.map((design) => {
+                    const isActive = design.id === activeDesign.id;
                     return (
                       <button
-                        key={theme.id}
+                        key={design.id}
                         type="button"
-                        onClick={() => handleSelectLightTheme(theme.id)}
+                        onClick={() => handleSelectDesign(design.id)}
                         className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                           isActive
-                            ? 'border-orange-500/60 font-medium text-zinc-900'
-                            : 'border-transparent text-zinc-600 hover:border-zinc-200 hover:text-zinc-900'
+                            ? 'border-orange-500/60 font-medium text-zinc-900 dark:text-zinc-100'
+                            : 'border-transparent text-zinc-600 hover:border-zinc-200 hover:text-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-800 dark:hover:text-zinc-100'
                         }`}
                       >
-                        <span className="flex items-center gap-2">
-                          <span
-                            className="h-3.5 w-3.5 rounded-full border border-zinc-300"
-                            style={{ backgroundColor: theme.bg }}
-                          />
-                          {theme.name}
-                        </span>
+                        <span>{design.label}</span>
                         {isActive && <Check className="h-3 w-3 text-orange-500" />}
                       </button>
                     );
                   })}
                 </div>
+              </div>
 
+              {/* Light Theme Swatches */}
+              {!isDark && (
                 <div className="mt-3 border-t border-zinc-200/80 pt-2.5">
                   <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
-                    Pattern
+                    Light Theme
                   </span>
-                  <div className="mt-1.5 grid grid-cols-3 gap-1">
-                    {BG_PATTERNS.map((pattern) => {
-                      const isActive = pattern.id === activePattern.id;
+                  <div className="mt-1.5 max-h-40 space-y-1 overflow-y-auto pr-0.5">
+                    {LIGHT_THEMES.map((theme) => {
+                      const isActive = theme.id === activeLightTheme.id;
                       return (
                         <button
-                          key={pattern.id}
+                          key={theme.id}
                           type="button"
-                          onClick={() => handleSelectPattern(pattern.id)}
-                          className={`cursor-pointer rounded-md border py-1 text-[11px] font-medium transition-colors ${
+                          onClick={() => handleSelectLightTheme(theme.id)}
+                          className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                             isActive
-                              ? 'border-orange-500/60 text-zinc-900'
-                              : 'border-zinc-200/80 text-zinc-500 hover:border-zinc-300 hover:text-zinc-900'
+                              ? 'border-orange-500/60 font-medium text-zinc-900'
+                              : 'border-transparent text-zinc-600 hover:border-zinc-200 hover:text-zinc-900'
                           }`}
                         >
-                          {pattern.label}
+                          <span className="flex items-center gap-2">
+                            <span
+                              className="h-3.5 w-3.5 rounded-full border border-zinc-300"
+                              style={{ backgroundColor: theme.bg }}
+                            />
+                            {theme.name}
+                          </span>
+                          {isActive && <Check className="h-3 w-3 text-orange-500" />}
                         </button>
                       );
                     })}
                   </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            <button
-              type="button"
-              onClick={() => setShowThemePanel((prev) => !prev)}
-              aria-label="Light theme settings"
-              title="Light theme settings"
-              className="inline-flex cursor-pointer items-center justify-center rounded-l-xl border border-r-0 border-zinc-200/90 bg-white/90 p-2.5 text-zinc-600 shadow-xs backdrop-blur-sm transition-colors hover:border-orange-500/50 hover:text-orange-600"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
-          </div>
-        )}
+              {/* Background Pattern */}
+              <div className="mt-3 border-t border-zinc-200/80 pt-2.5 dark:border-zinc-800">
+                <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                  Pattern
+                </span>
+                <div className="mt-1.5 grid grid-cols-3 gap-1">
+                  {BG_PATTERNS.map((pattern) => {
+                    const isActive = pattern.id === activePattern.id;
+                    return (
+                      <button
+                        key={pattern.id}
+                        type="button"
+                        onClick={() => handleSelectPattern(pattern.id)}
+                        className={`cursor-pointer rounded-md border py-1 text-[11px] font-medium transition-colors ${
+                          isActive
+                            ? 'border-orange-500/60 text-zinc-900 dark:text-zinc-100'
+                            : 'border-zinc-200/80 text-zinc-500 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100'
+                        }`}
+                      >
+                        {pattern.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setShowThemePanel((prev) => !prev)}
+            aria-label="Appearance settings"
+            title="Appearance settings"
+            className="inline-flex cursor-pointer items-center justify-center rounded-l-xl border border-r-0 border-zinc-200/90 bg-white/90 p-2.5 text-zinc-600 shadow-xs backdrop-blur-sm transition-colors hover:border-orange-500/50 hover:text-orange-600 dark:border-zinc-800 dark:bg-zinc-900/90 dark:text-zinc-300 dark:hover:border-orange-500/50 dark:hover:text-orange-400"
+          >
+            <Settings className="h-4 w-4" />
+          </button>
+        </div>
 
         {showScrollTop && (
           <button
