@@ -29,7 +29,7 @@ export const PROJECTS = [
     tagline: 'Full-Stack Travel Operations, Quotation & Accounting Suite',
     highlights: ['4 Role Views', 'SSE Live Chat', 'Gemini AI OCR'],
     description:
-      'Built a full-stack, role-based Travel CRM and public client quotation portal featuring real-time live chat (SSE), AI-powered flight ticket & vendor invoice extraction (Gemini AI), automated PDF generation, WhatsApp Cloud API notifications, and client/vendor/embassy payment ledgers.',
+      'Engineered a 4-role Travel Operations CRM and public client quotation portal using Next.js 16, TypeScript, Express, and PostgreSQL. Features real-time SSE live chat with customer-safe data isolation, Gemini AI flight ticket and vendor invoice extraction, automated Puppeteer PDF ticketing, WhatsApp Cloud API alerts, and client/vendor/embassy payment ledgers.',
     stack: [
       'Next.js 16',
       'TypeScript',
@@ -198,7 +198,7 @@ export const PROJECTS = [
     tagline: 'Full-Stack Digital Publication & 3D Flipbook Platform',
     highlights: ['10s+ → 3.9s Load', '99.7% → 13.3% CPU', '3D Flipbook'],
     description:
-      'Built a high-performance Next.js 14 & Strapi digital media platform featuring a custom 3D flipbook reader (supporting both progressive PDF.js rendering and instant multi-WebP spreads), automated nested XML sitemaps + llms.txt, and end-to-end production performance tuning.',
+      'Built a high-performance digital publication using Next.js 14 (ISR) and Strapi CMS featuring a custom zero-dependency 3D flipbook reader (progressive PDF.js and multi-WebP spreads), automated nested XML sitemaps, and /llms.txt. Cut page load from 10,000+ ms timeout to 3,949 ms and reduced VPS CPU usage from 99.7% to 13.3%.',
     stack: [
       'Next.js 14',
       'React 18',
@@ -301,7 +301,7 @@ export const PROJECTS = [
     tagline: 'Multi-Vendor B2B & Dropshipping SaaS Platform',
     highlights: ['SELECT FOR UPDATE', 'Two-Way Shopify Sync', 'BullMQ + Redis'],
     description:
-      'Multi-vendor B2B & dropshipping SaaS platform connecting manufacturers and resellers across multiple Shopify stores with HMAC-verified webhooks, PostgreSQL row-level locking, two-way price & cancellation sync, and strict supplier-reseller anonymity.',
+      'Architected a 3-portal B2B dropshipping SaaS platform connecting manufacturers and resellers across multiple Shopify stores. Prevented inventory overselling with PostgreSQL SELECT FOR UPDATE row locks, and built two-way price/cancellation sync with wholesale loss guardrails, split-order routing, and HMAC-SHA256 webhooks.',
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Redis / BullMQ', 'Shopify API'],
     liveUrl: 'https://github.com/',
     repoUrl: 'https://github.com/',
@@ -404,7 +404,7 @@ export const PROJECTS = [
     image: './projects/zwankee-shopify.png',
     tagline: 'End-to-End Shopify E-Commerce Store & Custom Liquid Theme',
     description:
-      'Built the complete A-to-Z Shopify e-commerce store from scratch, including full store setup, custom Shopify Liquid theme customization, responsive mobile-first UI/UX design, and conversion-focused product & collection pages.',
+      'Delivered end-to-end Shopify store setup, bespoke Liquid theme customization, responsive mobile-first UI/UX, and conversion-focused product and collection pages.',
     stack: ['Shopify', 'Liquid', 'HTML & CSS', 'JavaScript', 'UI/UX'],
     liveUrl: 'https://zwankee.com/',
     repoUrl: 'https://zwankee.com/',
@@ -418,7 +418,7 @@ export const PROJECTS = [
     image: './projects/ostilos-shopify.png',
     tagline: 'Custom Shopify Storefront & High-Craft E-Commerce UI/UX',
     description:
-      'Designed and built a fully customized Shopify e-commerce storefront with tailored Liquid templates, clean product discovery flows, responsive layouts, and polished UI/UX for a seamless shopping experience.',
+      'Built a custom Shopify e-commerce storefront with tailored Liquid templates, clean product discovery flows, responsive layouts, and conversion-focused UI/UX.',
     stack: ['Shopify', 'Liquid', 'HTML & CSS', 'JavaScript', 'UI/UX'],
     liveUrl: 'https://ostilos.com/',
     repoUrl: 'https://ostilos.com/',
@@ -432,7 +432,7 @@ export const PROJECTS = [
     image: './projects/cot-and-candy-shopify.png',
     tagline: 'Custom Shopify Storefront & Branded E-Commerce Experience',
     description:
-      'Built a fully customized Shopify e-commerce store with bespoke Liquid theme customization, mobile-friendly product showcases, clean navigation, and polished UI/UX tailored to the brand.',
+      'Customized a branded Shopify e-commerce store with bespoke Liquid sections, mobile-first product showcases, clean navigation, and responsive UI/UX.',
     stack: ['Shopify', 'Liquid', 'HTML & CSS', 'JavaScript', 'UI/UX'],
     liveUrl: 'https://www.cotandcandy.com/',
     repoUrl: 'https://www.cotandcandy.com/',
