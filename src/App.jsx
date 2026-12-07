@@ -12,8 +12,18 @@ import { PROJECTS } from './data/portfolio';
 const LIGHT_THEMES = [
   { id: 'ivory', name: 'Warm Ivory', bg: '#FAF9F6' },
   { id: 'paper', name: 'Pure White', bg: '#FFFFFF' },
+  { id: 'peach', name: 'Peach Cream', bg: '#FDF6F0' },
   { id: 'sand', name: 'Soft Sand', bg: '#F5F1E8' },
+  { id: 'linen', name: 'Warm Linen', bg: '#F2ECE4' },
+  { id: 'sage', name: 'Sage Paper', bg: '#F3F6F3' },
   { id: 'mist', name: 'Cool Mist', bg: '#F3F6FA' },
+  { id: 'lavender', name: 'Soft Lavender', bg: '#F6F5FA' },
+];
+
+const BG_PATTERNS = [
+  { id: 'dots', label: 'Dots', className: 'bg-grid-pattern' },
+  { id: 'grid', label: 'Grid', className: 'bg-lines-pattern' },
+  { id: 'plain', label: 'Plain', className: '' },
 ];
 
 function getProjectIdFromHash() {
@@ -33,17 +43,35 @@ export default function App() {
       return 'ivory';
     }
   });
+  const [patternId, setPatternId] = useState(() => {
+    try {
+      return localStorage.getItem('portfolio-bg-pattern') || 'dots';
+    } catch {
+      return 'dots';
+    }
+  });
   const [showThemePanel, setShowThemePanel] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState(getProjectIdFromHash);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const activeLightTheme =
     LIGHT_THEMES.find((theme) => theme.id === lightThemeId) ?? LIGHT_THEMES[0];
+  const activePattern =
+    BG_PATTERNS.find((pattern) => pattern.id === patternId) ?? BG_PATTERNS[0];
 
   const handleSelectLightTheme = (id) => {
     setLightThemeId(id);
     try {
       localStorage.setItem('portfolio-light-theme', id);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleSelectPattern = (id) => {
+    setPatternId(id);
+    try {
+      localStorage.setItem('portfolio-bg-pattern', id);
     } catch {
       // Ignore storage errors
     }
@@ -96,7 +124,7 @@ export default function App() {
       style={!isDark ? { backgroundColor: activeLightTheme.bg } : undefined}
       className="min-h-screen text-zinc-900 transition-colors duration-200 dark:bg-[#0B0D10] dark:text-zinc-100"
     >
-      <div className="bg-grid-pattern relative min-h-screen overflow-x-clip">
+      <div className={`${activePattern.className} relative min-h-screen overflow-x-clip`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-orange-500/8 blur-3xl dark:bg-orange-500/10"
@@ -159,6 +187,31 @@ export default function App() {
                       </button>
                     );
                   })}
+                </div>
+
+                <div className="mt-3 border-t border-zinc-200/80 pt-2.5">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+                    Pattern
+                  </span>
+                  <div className="mt-1.5 grid grid-cols-3 gap-1">
+                    {BG_PATTERNS.map((pattern) => {
+                      const isActive = pattern.id === activePattern.id;
+                      return (
+                        <button
+                          key={pattern.id}
+                          type="button"
+                          onClick={() => handleSelectPattern(pattern.id)}
+                          className={`cursor-pointer rounded-md border py-1 text-[11px] font-medium transition-colors ${
+                            isActive
+                              ? 'border-orange-500/60 text-zinc-900'
+                              : 'border-zinc-200/80 text-zinc-500 hover:border-zinc-300 hover:text-zinc-900'
+                          }`}
+                        >
+                          {pattern.label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
