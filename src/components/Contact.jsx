@@ -16,11 +16,8 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      className="scroll-mt-20 border-t border-zinc-200/80 py-14 dark:border-zinc-800/80"
-    >
-      <div className="rounded-2xl border border-zinc-200/90 bg-white p-6 sm:p-8 dark:border-zinc-800/90 dark:bg-zinc-900/50">
+    <section id="contact" className="scroll-mt-20 pb-4">
+      <div className="rounded-2xl border border-zinc-200/90 p-6 sm:p-8 dark:border-zinc-800/90">
         <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
           Get in Touch
         </p>
@@ -43,7 +40,7 @@ export default function Contact() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-200/90 px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
           >
             {copied ? (
               <>

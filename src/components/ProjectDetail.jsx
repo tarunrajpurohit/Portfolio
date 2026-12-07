@@ -48,7 +48,7 @@ export default function ProjectDetail({ project, onBack }) {
         </p>
 
         {/* Role & Architecture Meta */}
-        <div className="mt-6 grid gap-3 rounded-xl border border-zinc-200/90 bg-white p-4 sm:grid-cols-2 dark:border-zinc-800/90 dark:bg-zinc-900/40">
+        <div className="mt-6 grid gap-3 rounded-xl border border-zinc-200/90 p-4 sm:grid-cols-2 dark:border-zinc-800/90 ">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
               Role
@@ -80,7 +80,7 @@ export default function ProjectDetail({ project, onBack }) {
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3.5 py-2 text-xs font-medium text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
             <Lock className="h-3.5 w-3.5" />
             Private Repository
           </span>
@@ -130,7 +130,7 @@ export default function ProjectDetail({ project, onBack }) {
             {caseStudy.problem.painPoints.map((point) => (
               <li
                 key={point}
-                className="flex items-start gap-2.5 rounded-lg border border-zinc-200/80 bg-white/70 p-3 text-sm text-zinc-700 dark:border-zinc-800/80 dark:bg-zinc-900/30 dark:text-zinc-300"
+                className="flex items-start gap-2.5 rounded-lg border border-zinc-200/80 p-3 text-sm text-zinc-700 dark:border-zinc-800/80  dark:text-zinc-300"
               >
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
                 <span>{point}</span>
@@ -157,7 +157,7 @@ export default function ProjectDetail({ project, onBack }) {
             {caseStudy.solution.roles.map((role) => (
               <div
                 key={role.name}
-                className="rounded-xl border border-zinc-200/90 bg-white p-4 dark:border-zinc-800/90 dark:bg-zinc-900/40"
+                className="rounded-xl border border-zinc-200/90 p-4 dark:border-zinc-800/90 "
               >
                 <span className="inline-flex rounded-md bg-orange-500/10 px-2 py-0.5 font-mono text-xs font-medium text-orange-700 dark:text-orange-300">
                   {role.name}
@@ -187,7 +187,7 @@ export default function ProjectDetail({ project, onBack }) {
           {caseStudy.modules.map((mod) => (
             <div
               key={mod.code}
-              className="rounded-xl border border-zinc-200/90 bg-white p-5 dark:border-zinc-800/90 dark:bg-zinc-900/40"
+              className="rounded-xl border border-zinc-200/90 p-5 dark:border-zinc-800/90 "
             >
               <div className="flex items-center gap-2.5">
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-zinc-900 font-mono text-xs font-semibold text-white dark:bg-zinc-100 dark:text-zinc-950">
@@ -228,7 +228,7 @@ export default function ProjectDetail({ project, onBack }) {
             {caseStudy.engineering.map((item) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-l-2 border-zinc-200/90 border-l-orange-500 bg-white p-4 dark:border-zinc-800/90 dark:border-l-orange-500 dark:bg-zinc-900/40"
+                className="rounded-xl border border-l-2 border-zinc-200/90 border-l-orange-500 p-4 dark:border-zinc-800/90 dark:border-l-orange-500 "
               >
                 <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                   {item.title}
@@ -276,7 +276,7 @@ export default function ProjectDetail({ project, onBack }) {
           </div>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-zinc-200/90 bg-white p-5 dark:border-zinc-800/90 dark:bg-zinc-900/40">
+            <div className="rounded-xl border border-zinc-200/90 p-5 dark:border-zinc-800/90 ">
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 Challenges Identified
               </h3>
@@ -290,7 +290,7 @@ export default function ProjectDetail({ project, onBack }) {
               </ul>
             </div>
 
-            <div className="rounded-xl border border-zinc-200/90 bg-white p-5 dark:border-zinc-800/90 dark:bg-zinc-900/40">
+            <div className="rounded-xl border border-zinc-200/90 p-5 dark:border-zinc-800/90 ">
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 Solutions Implemented
               </h3>
@@ -323,7 +323,7 @@ export default function ProjectDetail({ project, onBack }) {
           {caseStudy.techStack.map((group) => (
             <div
               key={group.group}
-              className="rounded-xl border border-zinc-200/80 bg-white/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/30"
+              className="rounded-xl border border-zinc-200/80 p-4 dark:border-zinc-800/80 "
             >
               <h3 className="font-mono text-xs font-medium text-zinc-500 dark:text-zinc-400">
                 {group.group}
@@ -332,7 +332,7 @@ export default function ProjectDetail({ project, onBack }) {
                 {group.items.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-zinc-200/90 bg-zinc-50 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                    className="rounded-md border border-zinc-200/90 px-2.5 py-1 text-xs font-medium text-zinc-700 dark:border-zinc-800 dark:text-zinc-300"
                   >
                     {tech}
                   </span>

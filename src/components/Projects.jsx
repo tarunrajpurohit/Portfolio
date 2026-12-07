@@ -77,10 +77,7 @@ export default function Projects({ onSelectProject }) {
   }, [isPaused, expandedId, filteredProjects]);
 
   return (
-    <section
-      id="work"
-      className="scroll-mt-20 border-t border-zinc-200/80 pt-10 pb-14 dark:border-zinc-800/80"
-    >
+    <section id="work" className="scroll-mt-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
@@ -88,7 +85,7 @@ export default function Projects({ onSelectProject }) {
               Selected Work
             </p>
             {isPaused && filteredProjects.length > 1 && (
-              <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+              <span className="rounded border border-zinc-200/90 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
                 Paused
               </span>
             )}
@@ -98,7 +95,7 @@ export default function Projects({ onSelectProject }) {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5 rounded-lg border border-zinc-200/90 p-1 dark:border-zinc-800/90">
           {visibleCategories.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -106,10 +103,10 @@ export default function Projects({ onSelectProject }) {
                 key={category}
                 type="button"
                 onClick={() => handleCategoryChange(category)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-md px-3 py-1 text-xs font-medium transition-all ${
                   isActive
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950'
-                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100'
+                    ? 'border border-zinc-900 text-zinc-900 dark:border-zinc-100 dark:text-zinc-100'
+                    : 'border border-transparent text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
                 {category}
@@ -122,10 +119,10 @@ export default function Projects({ onSelectProject }) {
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        className="mt-8 divide-y divide-zinc-200/80 overflow-hidden rounded-xl border border-zinc-200/90 bg-white dark:divide-zinc-800/80 dark:border-zinc-800/90 dark:bg-zinc-900/40"
+        className="mt-6 space-y-3"
       >
         {filteredProjects.length === 0 ? (
-          <div className="px-5 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
+          <div className="rounded-xl border border-zinc-200/90 px-5 py-8 text-center text-sm text-zinc-500 dark:border-zinc-800/90 dark:text-zinc-400">
             No {activeCategory} projects added yet.
           </div>
         ) : (
@@ -136,8 +133,10 @@ export default function Projects({ onSelectProject }) {
             return (
               <article
                 key={project.id}
-                className={`relative transition-colors ${
-                  isOpen ? 'bg-zinc-50/50 dark:bg-zinc-900/60' : ''
+                className={`relative overflow-hidden rounded-xl border transition-colors ${
+                  isOpen
+                    ? 'border-orange-500/45 dark:border-orange-500/45'
+                    : 'border-zinc-200/90 hover:border-zinc-300 dark:border-zinc-800/90 dark:hover:border-zinc-700'
                 }`}
               >
                 {/* Top-to-bottom active progress indicator */}
@@ -160,7 +159,7 @@ export default function Projects({ onSelectProject }) {
                   type="button"
                   onClick={() => toggleExpand(project.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-800/30"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors"
                 >
                   <div className="flex min-w-0 items-baseline gap-3.5">
                     <span
@@ -235,7 +234,7 @@ export default function Projects({ onSelectProject }) {
                             {project.stack.slice(0, 4).map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800/80 dark:text-zinc-300"
+                                className="rounded-md border border-zinc-200/90 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-zinc-800 dark:text-zinc-300"
                               >
                                 {tech}
                               </span>
@@ -259,7 +258,7 @@ export default function Projects({ onSelectProject }) {
                                 href={project.liveUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-white"
+                                className="inline-flex items-center gap-1 rounded-md border border-zinc-200/90 px-2.5 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 dark:border-zinc-800 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white"
                               >
                                 Live
                                 <ArrowUpRight className="h-3 w-3" />

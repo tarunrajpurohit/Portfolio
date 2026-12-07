@@ -38,7 +38,7 @@ export default function Hero({ isDark, onToggleTheme }) {
   };
 
   return (
-    <section className="animate-fade-up pt-10 pb-5 sm:pt-12 sm:pb-6">
+    <section className="animate-fade-up rounded-2xl border border-zinc-200/90 p-6 sm:p-8 dark:border-zinc-800/90">
       {/* Top Identity & Actions */}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3.5">
@@ -119,7 +119,7 @@ export default function Hero({ isDark, onToggleTheme }) {
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
-          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200/90 px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
         >
           <Github className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
           <span className="hidden sm:inline">GitHub</span>
@@ -130,7 +130,7 @@ export default function Hero({ isDark, onToggleTheme }) {
           target="_blank"
           rel="noreferrer"
           aria-label="LinkedIn"
-          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200/90 px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
         >
           <Linkedin className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
           <span className="hidden sm:inline">LinkedIn</span>
@@ -139,7 +139,7 @@ export default function Hero({ isDark, onToggleTheme }) {
         <a
           href={`mailto:${PROFILE.email}`}
           aria-label="Email"
-          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-md border border-zinc-200/90 px-2 py-1.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950 sm:px-2.5 dark:border-zinc-800 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:text-white"
         >
           <Mail className="h-3.5 w-3.5 text-orange-600 sm:h-3 sm:w-3 dark:text-orange-400" />
           <span className="hidden sm:inline">Email</span>

@@ -3,10 +3,7 @@ import { TESTIMONIALS } from '../data/portfolio';
 
 export default function Testimonials() {
   return (
-    <section
-      id="testimonials"
-      className="scroll-mt-20 border-t border-zinc-200/80 py-14 dark:border-zinc-800/80"
-    >
+    <section id="testimonials" className="scroll-mt-20">
       <p className="font-mono text-xs uppercase tracking-widest text-orange-600 dark:text-orange-400">
         Testimonials
       </p>
@@ -14,11 +11,11 @@ export default function Testimonials() {
         What people say
       </h2>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {TESTIMONIALS.map((item, idx) => (
           <figure
             key={`${item.project}-${idx}`}
-            className="flex flex-col justify-between rounded-xl border border-zinc-200/80 bg-white/80 p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800/80 dark:bg-zinc-900/35 dark:hover:border-zinc-700"
+            className="flex flex-col justify-between rounded-xl border border-zinc-200/90 p-5 transition-colors hover:border-zinc-300 dark:border-zinc-800/90 dark:hover:border-zinc-700"
           >
             <div>
               <Quote className="h-4 w-4 text-orange-500/70" />
@@ -27,14 +24,14 @@ export default function Testimonials() {
               </blockquote>
             </div>
 
-            <figcaption className="mt-5 flex items-center justify-between gap-2 border-t border-zinc-200/60 pt-3.5 dark:border-zinc-800/60">
+            <figcaption className="mt-5 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-3.5 dark:border-zinc-800/70">
               <div>
                 <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
                   {item.name}
                 </p>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">{item.role}</p>
               </div>
-              <span className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
+              <span className="rounded-md border border-zinc-200/90 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
                 {item.project}
               </span>
             </figcaption>

@@ -71,18 +71,18 @@ export default function App() {
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-1/2 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-orange-500/8 blur-3xl dark:bg-orange-500/10"
         />
-        <main className="mx-auto max-w-3xl px-6">
+        <main className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
           {activeProject ? (
             <ProjectDetail project={activeProject} onBack={handleBackToPortfolio} />
           ) : (
-            <>
+            <div className="space-y-8">
               <Hero isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
               <Projects onSelectProject={handleSelectProject} />
               <Experience />
               <Skills />
               <Testimonials />
               <Contact />
-            </>
+            </div>
           )}
         </main>
 
