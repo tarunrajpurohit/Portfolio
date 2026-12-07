@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Check, Settings, X } from 'lucide-react';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
@@ -8,6 +8,13 @@ import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import ProjectDetail from './components/ProjectDetail';
 import { PROJECTS } from './data/portfolio';
+
+const LIGHT_THEMES = [
+  { id: 'ivory', name: 'Warm Ivory', bg: '#FAF9F6' },
+  { id: 'paper', name: 'Pure White', bg: '#FFFFFF' },
+  { id: 'sand', name: 'Soft Sand', bg: '#F5F1E8' },
+  { id: 'mist', name: 'Cool Mist', bg: '#F3F6FA' },
+];
 
 function getProjectIdFromHash() {
   const hash = window.location.hash;
@@ -19,8 +26,28 @@ function getProjectIdFromHash() {
 
 export default function App() {
   const [isDark, setIsDark] = useState(false);
+  const [lightThemeId, setLightThemeId] = useState(() => {
+    try {
+      return localStorage.getItem('portfolio-light-theme') || 'ivory';
+    } catch {
+      return 'ivory';
+    }
+  });
+  const [showThemePanel, setShowThemePanel] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState(getProjectIdFromHash);
   const [showScrollTop, setShowScrollTop] = useState(false);
+
+  const activeLightTheme =
+    LIGHT_THEMES.find((theme) => theme.id === lightThemeId) ?? LIGHT_THEMES[0];
+
+  const handleSelectLightTheme = (id) => {
+    setLightThemeId(id);
+    try {
+      localStorage.setItem('portfolio-light-theme', id);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -65,7 +92,10 @@ export default function App() {
   const activeProject = PROJECTS.find((p) => p.id === selectedProjectId && p.caseStudy);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-zinc-900 transition-colors duration-200 dark:bg-[#0B0D10] dark:text-zinc-100">
+    <div
+      style={!isDark ? { backgroundColor: activeLightTheme.bg } : undefined}
+      className="min-h-screen text-zinc-900 transition-colors duration-200 dark:bg-[#0B0D10] dark:text-zinc-100"
+    >
       <div className="bg-grid-pattern relative min-h-screen overflow-x-clip">
         <div
           aria-hidden="true"
@@ -85,6 +115,65 @@ export default function App() {
             </div>
           )}
         </main>
+
+        {!isDark && (
+          <div className="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 items-center">
+            {showThemePanel && (
+              <div className="mr-2 w-44 rounded-xl border border-zinc-200/90 bg-white/95 p-3 shadow-sm backdrop-blur-sm">
+                <div className="flex items-center justify-between border-b border-zinc-200/80 pb-2">
+                  <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+                    Light Theme
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowThemePanel(false)}
+                    aria-label="Close theme settings"
+                    className="cursor-pointer text-zinc-400 transition-colors hover:text-zinc-700"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="mt-2 space-y-1">
+                  {LIGHT_THEMES.map((theme) => {
+                    const isActive = theme.id === activeLightTheme.id;
+                    return (
+                      <button
+                        key={theme.id}
+                        type="button"
+                        onClick={() => handleSelectLightTheme(theme.id)}
+                        className={`flex w-full cursor-pointer items-center justify-between rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
+                          isActive
+                            ? 'border-orange-500/60 font-medium text-zinc-900'
+                            : 'border-transparent text-zinc-600 hover:border-zinc-200 hover:text-zinc-900'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2">
+                          <span
+                            className="h-3.5 w-3.5 rounded-full border border-zinc-300"
+                            style={{ backgroundColor: theme.bg }}
+                          />
+                          {theme.name}
+                        </span>
+                        {isActive && <Check className="h-3 w-3 text-orange-500" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setShowThemePanel((prev) => !prev)}
+              aria-label="Light theme settings"
+              title="Light theme settings"
+              className="inline-flex cursor-pointer items-center justify-center rounded-l-xl border border-r-0 border-zinc-200/90 bg-white/90 p-2.5 text-zinc-600 shadow-xs backdrop-blur-sm transition-colors hover:border-orange-500/50 hover:text-orange-600"
+            >
+              <Settings className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
         {showScrollTop && (
           <button
